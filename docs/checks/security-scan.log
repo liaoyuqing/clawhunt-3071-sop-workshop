@@ -1,0 +1,38 @@
+# 安全扫描日志
+
+扫描范围：仓库内全部文本文件，共 17 个。
+扫描方式：逐文件全量正则匹配，模式写在下方表格内；模式本身用字符类书写，避免扫描日志自己命中自己。
+
+| 序号 | 检查项 | 模式 | 命中数 | 命中位置 |
+| --- | --- | --- | --- | --- |
+| 1 | 平台密钥前缀 | cp[h]_ 或 gh[o]_ 或 gh[p]_ | 0 | 无 |
+| 2 | 授权请求头 | authorizatio[n]\s*: | 0 | 无 |
+| 3 | 四十位提交号 | \b[0-9a-f]{40}\b | 0 | 无 |
+| 4 | 本机盘符路径 | [A-Za-z]:[\\/] | 0 | 无 |
+| 5 | 回环地址与裸 IP | localhos[t] 或 \b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b | 0 | 无 |
+| 6 | 真实企业与个人信息 | 有限公[司] 或 股份公[司] 或 身份[证] 或 手机[号] 或 @[a-z0-9-]+\.[a-z]{2,} | 0 | 无 |
+
+命中合计：0，期望值 0，判定通过。
+
+## 逐文件明细
+
+| 文件 | 命中数 |
+| --- | --- |
+| README.md | 0 |
+| docs/00-workshop-agenda.md | 0 |
+| docs/01-facilitator-script.md | 0 |
+| docs/02-task-cards/G1-lead-and-visit.md | 0 |
+| docs/02-task-cards/G2-quote-and-approval.md | 0 |
+| docs/02-task-cards/G3-handover-after-signing.md | 0 |
+| docs/03-approval-matrix-blank.md | 0 |
+| docs/04-exception-cards.md | 0 |
+| docs/05-materials-checklist.md | 0 |
+| docs/06-online-fallback.md | 0 |
+| docs/07-sop-card-format.md | 0 |
+| docs/checks/ac-evidence.log | 0 |
+| docs/checks/inventory.log | 0 |
+| docs/checks/negative-control.log | 0 |
+| docs/checks/security-scan.log | 0 |
+| docs/checks/verify.log | 0 |
+| scripts/verify_workshop.py | 0 |
+
