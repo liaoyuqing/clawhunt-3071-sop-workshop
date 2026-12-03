@@ -10,15 +10,14 @@
 | docs/02-task-cards/G1-lead-and-visit.md | 4826 | 93 |
 | docs/02-task-cards/G2-quote-and-approval.md | 5064 | 98 |
 | docs/02-task-cards/G3-handover-after-signing.md | 5128 | 98 |
-| docs/03-approval-matrix-blank.md | 3389 | 69 |
+| docs/03-approval-matrix-blank.md | 3405 | 69 |
 | docs/04-exception-cards.md | 7772 | 174 |
 | docs/05-materials-checklist.md | 3883 | 58 |
 | docs/06-online-fallback.md | 4116 | 72 |
 | docs/07-sop-card-format.md | 4762 | 129 |
-| docs/checks/ac-evidence.log | 2702 | 23 |
-| docs/checks/negative-control.log | 419 | 6 |
+| docs/checks/ac-evidence.log | 2551 | 19 |
+| docs/checks/negative-control.log | 416 | 6 |
 | docs/checks/security-scan.log | 1544 | 38 |
-| docs/checks/verify.log | 683 | 7 |
-| scripts/verify_workshop.py | 13994 | 382 |
-| 合计 | 85869 | 1769 |
-
+| docs/checks/verify.log | 761 | 7 |
+| scripts/verify_workshop.py | 14449 | 392 |
+| 合计 | 86264 | 1775 |

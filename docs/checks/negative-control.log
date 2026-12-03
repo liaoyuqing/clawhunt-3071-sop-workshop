@@ -1,4 +1,4 @@
-﻿[SELFTEST] inject=把第一轮萃取时长从 40 改为 50，合计变为 220 expect=AC1 FAIL actual=FAIL OK
+[SELFTEST] inject=把第一轮萃取时长从 40 改为 50，合计变为 220 expect=AC1 FAIL actual=FAIL OK
 [SELFTEST] inject=把矩阵首格档位字母改成数字 expect=AC2 FAIL actual=FAIL OK
 [SELFTEST] inject=删掉撞单卡片的撞单字样 expect=AC3 FAIL actual=FAIL OK
 [SELFTEST] inject=在 README 注入一处金额与折扣写法 expect=AC4 FAIL actual=FAIL OK

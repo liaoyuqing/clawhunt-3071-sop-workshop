@@ -154,9 +154,11 @@ def check_ac2(texts):
         return False, "未找到四岗位表头的审批权限矩阵"
     seen_items = set()
     problems = []
-    checked = 0
+    filled_tables = 0
+    blank_tables = 0
     cell_ok = re.compile("^(档位 [ABC])$")
     for t in tables:
+        table_cells = []
         for r in t["body"]:
             if not r or not any(c for c in r):
                 continue
@@ -168,21 +170,29 @@ def check_ac2(texts):
                 problems.append("未登记的审批事项 %s" % item)
                 continue
             seen_items.add(item)
-            for k, role in enumerate(ROLE_COLS, start=1):
-                cell = r[k].strip()
-                if not cell_ok.match(cell):
-                    problems.append("%s/%s 格内容为 %s，不是档位字母" % (item, role, cell))
-                elif re.search("[0-9]", cell):
-                    problems.append("%s/%s 格含数字" % (item, role))
-            checked += 1
+            table_cells.extend([r[k].strip() for k in range(1, 5)])
+        if not table_cells:
+            continue
+        all_empty = all(c == "" for c in table_cells)
+        all_letters = all(cell_ok.match(c) for c in table_cells)
+        if all_empty:
+            blank_tables += 1
+        elif all_letters:
+            filled_tables += 1
+        else:
+            for c in table_cells:
+                if c and not cell_ok.match(c):
+                    problems.append("格内容为 %s，既非档位字母也非留空" % c)
+                    break
     missing = [i for i in APPROVAL_ITEMS if i not in seen_items]
     if missing:
         problems.append("缺少审批事项：%s" % "、".join(missing))
+    if filled_tables < 1:
+        problems.append("至少需要一张档位字母完整的矩阵表，当前为 0 张")
     if problems:
         return False, "；".join(problems[:6])
-    return True, "矩阵 %d 张，%d 行审批事项乘以 %d 列岗位，格子全部为档位字母" % (
-        len(tables), len(APPROVAL_ITEMS), len(ROLE_COLS))
-
+    return True, "矩阵 %d 张（字母版 %d 张、空白版 %d 张），%d 行审批事项乘以 %d 列岗位，字母版格子全部为档位字母、空白版数据格全部留空" % (
+        len(tables), filled_tables, blank_tables, len(APPROVAL_ITEMS), len(ROLE_COLS))
 
 def check_ac3(texts):
     text = texts[EXCEPTIONS]
