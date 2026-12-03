@@ -37,6 +37,7 @@ SKIP_DIRS = (".git", "__pycache__", ".pytest_cache")
 AGENDA = "docs/00-workshop-agenda.md"
 MATRIX = "docs/03-approval-matrix-blank.md"
 EXCEPTIONS = "docs/04-exception-cards.md"
+ONLINE = "docs/06-online-fallback.md"
 
 TOTAL_MINUTES = 210
 REQUIRED_SEGMENTS = [
@@ -244,6 +245,23 @@ def check_ac4(texts, rels):
     return True, "扫描 %d 个文本文件，金额、折扣、价格数值命中 0" % len(rels)
 
 
+def check_sec(texts):
+    """线上场次的安全与权限控制：必须有独立小节，且覆盖四类关键措施。"""
+    text = texts.get(ONLINE, "")
+    problems = []
+    if "线上安全与权限控制" not in text:
+        problems.append("线上备选方案缺少线上安全与权限控制小节")
+    for kw in ("访问控制", "等候室", "禁录屏", "受控分发"):
+        if kw not in text:
+            problems.append("缺少措施：%s" % kw)
+    boxes = text.count("- [ ] ")
+    if boxes < 6:
+        problems.append("可勾选条目只有 %d 条，少于 6 条" % boxes)
+    if problems:
+        return False, "；".join(problems)
+    return True, "线上安全小节存在，4 类措施齐全，可勾选条目 %d 条" % boxes
+
+
 def check_hygiene(texts, rels):
     pats = [
         ("本机盘符路径", re.compile(r"[A-Za-z]:[\\/]")),
@@ -291,6 +309,8 @@ def run_all(overrides=None):
         results.append({"id": name, "ok": ok, "detail": detail})
     ok, detail = check_ac4(texts, rels)
     results.append({"id": "AC4", "ok": ok, "detail": detail})
+    ok, detail = check_sec(texts)
+    results.append({"id": "SEC", "ok": ok, "detail": detail})
     ok, detail = check_hygiene(texts, rels)
     results.append({"id": "HYG", "ok": ok, "detail": detail})
     return results, rels
@@ -301,6 +321,7 @@ LABEL = {
     "AC2": "审批权限矩阵行数与列数",
     "AC3": "例外场景提示卡数量与必备情形",
     "AC4": "全文金额与折扣数值扫描",
+    "SEC": "线上场次访问控制与保密措施",
     "HYG": "本地绝对路径与密钥残留扫描",
 }
 

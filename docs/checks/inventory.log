@@ -4,7 +4,7 @@
 
 | 文件 | 字节 | 行数 |
 | --- | --- | --- |
-| README.md | 6097 | 114 |
+| README.md | 6982 | 116 |
 | docs/00-workshop-agenda.md | 9073 | 139 |
 | docs/01-facilitator-script.md | 12417 | 269 |
 | docs/02-task-cards/G1-lead-and-visit.md | 4826 | 93 |
@@ -13,11 +13,11 @@
 | docs/03-approval-matrix-blank.md | 3405 | 69 |
 | docs/04-exception-cards.md | 7772 | 174 |
 | docs/05-materials-checklist.md | 3883 | 58 |
-| docs/06-online-fallback.md | 4116 | 72 |
+| docs/06-online-fallback.md | 5479 | 86 |
 | docs/07-sop-card-format.md | 4762 | 129 |
-| docs/checks/ac-evidence.log | 2551 | 19 |
+| docs/checks/ac-evidence.log | 2972 | 20 |
 | docs/checks/negative-control.log | 416 | 6 |
 | docs/checks/security-scan.log | 1544 | 38 |
-| docs/checks/verify.log | 761 | 7 |
-| scripts/verify_workshop.py | 14449 | 392 |
-| 合计 | 86264 | 1775 |
+| docs/checks/verify.log | 888 | 8 |
+| scripts/verify_workshop.py | 15393 | 413 |
+| 合计 | 90004 | 1814 |
